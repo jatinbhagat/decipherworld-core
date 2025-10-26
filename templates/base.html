@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Decipherworld - Transform Learning Into Adventure{% endblock %}</title>
+    
+    <!-- Tailwind CSS with DaisyUI -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Modern Professional Theme Configuration -->
+    <script>
+        tailwind.config = {
+            daisyui: {
+                themes: [
+                    {
+                        modern: {
+                            "primary": "#2563eb",        // Modern blue
+                            "secondary": "#7c3aed",      // Modern purple
+                            "accent": "#059669",         // Modern green
+                            "neutral": "#374151",        // Refined gray
+                            "base-100": "#ffffff",       // Pure white
+                            "base-200": "#f9fafb",       // Subtle gray
+                            "base-300": "#f3f4f6",       // Light gray
+                            "info": "#0891b2",           // Cyan
+                            "success": "#059669",        // Emerald
+                            "warning": "#d97706",        // Orange
+                            "error": "#dc2626",          // Red
+                        },
+                    },
+                    "light",
+                    "dark"
+                ],
+            },
+        }
+    </script>
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Bodymovin/Lottie-web for reliable animation rendering -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js" 
+            onerror="console.warn('Bodymovin failed, loading lottie-player fallback...'); 
+                     const fallback = document.createElement('script'); 
+                     fallback.src='https://unpkg.com/@lottiefiles/lottie-player@2.0.3/dist/lottie-player.js'; 
+                     document.head.appendChild(fallback);"></script>
+    
+    <!-- Custom CSS -->
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/custom.css' %}">
+    
+    <!-- Enhanced SEO Meta Tags -->
+    <meta name="description" content="{% block description %}Transform learning into adventure with Decipherworld's game-based education platform. AI-powered tools for teachers, engaging learning for students, and collaborative group learning experiences.{% endblock %}">
+    <meta name="keywords" content="{% block keywords %}game based learning India, AI learning games, CBSE ICSE education, cyber security kids, constitution learning, teacher training India, artificial intelligence education, machine learning games, pedagogy, financial literacy India{% endblock %}">
+    <meta name="author" content="DecipherWorld">
+    <meta name="robots" content="index, follow">
+    <meta name="geo.region" content="IN">
+    <meta name="geo.placename" content="India">
+    <meta name="geo.position" content="28.6139;77.2090">
+    <meta name="ICBM" content="28.6139, 77.2090">
+    <meta http-equiv="content-language" content="en-IN">
+    <link rel="canonical" href="{{ canonical_url|default:request.build_absolute_uri }}">
+    
+    <!-- Open Graph Meta Tags for Social Sharing -->
+    <meta property="og:title" content="{% block og_title %}{{ block.super }}{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}Transform learning into adventure with game-based education, AI tools, and collaborative group learning experiences.{% endblock %}">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ request.build_absolute_uri }}">
+    <meta property="og:site_name" content="DecipherWorld">
+    <meta property="og:image" content="{% block og_image %}{{ request.scheme }}://{{ request.get_host }}{% static 'images/decipherworld-og-image.jpg' %}{% endblock %}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@DecipherWorld">
+    <meta name="twitter:title" content="{% block twitter_title %}{{ block.super }}{% endblock %}">
+    <meta name="twitter:description" content="{% block twitter_description %}Game-based education platform with AI tools and collaborative learning experiences.{% endblock %}">
+    <meta name="twitter:image" content="{% block twitter_image %}{{ request.scheme }}://{{ request.get_host }}{% static 'images/decipherworld-twitter-card.jpg' %}{% endblock %}">
+    
+    <!-- Educational Schema.org Structured Data for Indian Market -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "EducationalOrganization",
+        "name": "DecipherWorld India",
+        "alternateName": "DecipherWorld - Game Based Learning Platform India",
+        "description": "Leading game-based education platform in India for CBSE and ICSE students. AI learning games, cyber security training, and constitutional education for grades 1-10.",
+        "url": "{{ request.scheme }}://{{ request.get_host }}",
+        "logo": "{{ request.scheme }}://{{ request.get_host }}{% static 'images/decipherworld-logo.png' %}",
+        "sameAs": [
+            "https://twitter.com/decipherworld",
+            "https://linkedin.com/company/decipherworld"
+        ],
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+91-XXX-XXX-XXXX",
+            "contactType": "Customer Service",
+            "availableLanguage": ["English", "Hindi"],
+            "areaServed": ["IN"]
+        },
+        "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "IN",
+            "addressRegion": "Delhi NCR",
+            "addressLocality": "Gurugram"
+        },
+        "areaServed": [
+            {
+                "@type": "Country",
+                "name": "India"
+            }
+        ],
+        "serviceArea": {
+            "@type": "GeoCircle",
+            "geoMidpoint": {
+                "@type": "GeoCoordinates",
+                "latitude": "28.6139",
+                "longitude": "77.2090"
+            },
+            "geoRadius": "2000000"
+        },
+        "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "Educational Services for CBSE ICSE Students",
+            "itemListElement": [
+                {
+                    "@type": "Course",
+                    "name": "AI Learning Games",
+                    "description": "Interactive AI and machine learning games for CBSE ICSE students grades 1-5",
+                    "educationalLevel": "Primary School",
+                    "audience": {
+                        "@type": "EducationalAudience",
+                        "educationalRole": "student"
+                    }
+                },
+                {
+                    "@type": "Course",
+                    "name": "Cyber Security Games", 
+                    "description": "Digital safety and cyber security education for kids grades 1-6",
+                    "educationalLevel": "Primary and Middle School",
+                    "audience": {
+                        "@type": "EducationalAudience",
+                        "educationalRole": "student"
+                    }
+                },
+                {
+                    "@type": "Course",
+                    "name": "Constitution Learning Games",
+                    "description": "Indian Constitution and civics education through team-based games for grades 4-10",
+                    "educationalLevel": "Middle and High School",
+                    "audience": {
+                        "@type": "EducationalAudience",
+                        "educationalRole": "student"
+                    }
+                },
+                {
+                    "@type": "Course",
+                    "name": "Climate Change Challenge",
+                    "description": "Environmental education and sustainability through collaborative team games",
+                    "educationalLevel": "Middle and High School",
+                    "audience": {
+                        "@type": "EducationalAudience",
+                        "educationalRole": "student"
+                    }
+                },
+                {
+                    "@type": "Course",
+                    "name": "Teacher Training Platform", 
+                    "description": "AI-powered tools and pedagogy training for Indian educators",
+                    "educationalLevel": "Professional Development",
+                    "audience": {
+                        "@type": "EducationalAudience",
+                        "educationalRole": "teacher"
+                    }
+                }
+            ]
+        },
+        "keywords": "game based learning India, CBSE games, ICSE education, AI learning, cyber security kids, constitution learning, teacher training, artificial intelligence education, machine learning games, pedagogy India"
+    }
+    </script>
+    
+    <!-- Additional Structured Data for Educational Content -->
+    {% block structured_data %}{% endblock %}
+    
+    <!-- Favicon and App Icons -->
+    <link rel="icon" type="image/x-icon" href="{% static 'favicon.ico' %}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{% static 'apple-touch-icon.png' %}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{% static 'favicon-32x32.png' %}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{% static 'favicon-16x16.png' %}">
+    <link rel="manifest" href="{% static 'site.webmanifest' %}">
+    
+    <!-- Performance and SEO Enhancements -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="dns-prefetch" href="//cdn.tailwindcss.com">
+    <link rel="dns-prefetch" href="//cdn.jsdelivr.net">
+    
+    <!-- CSRF Token for AJAX requests -->
+    {% csrf_token %}
+    
+    <!-- MixPanel Analytics - Local + Fallback Implementation -->
+    <script type="text/javascript">
+    // Environment detection
+    const isProduction = window.location.hostname.includes('azurewebsites.net') || window.location.hostname.includes('decipherworld.com');
+    const mixpanelToken = isProduction ? '100436c05647bbfab884ce5304fe0b65' : '4a1e9a6c220877deaf36430132988a14';
+    
+    // Force local environment for debugging if needed
+    const isDevelopment = window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost';
+    
+    console.log('🔧 Starting Mixpanel local + fallback initialization...');
+    console.log('Environment:', isProduction ? 'production' : 'development');
+    console.log('Token:', mixpanelToken);
+    
+    // Initialize fallback tracking system
+    window.mixpanelFallback = {
+        events: [],
+        track: function(eventName, properties) {
+            console.log('📊 Fallback tracking:', eventName, properties);
+            this.events.push({
+                event: eventName,
+                properties: properties || {},
+                timestamp: new Date().toISOString()
+            });
+            
+            // Send to backend immediately
+            this.sendToBackend(eventName, properties);
+        },
+        identify: function(userId) {
+            console.log('📊 Fallback identify:', userId);
+        },
+        register: function(properties) {
+            console.log('📊 Fallback register:', properties);
+        },
+        sendToBackend: function(eventName, properties) {
+            fetch('/api/analytics/track/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]')?.value || ''
+                },
+                body: JSON.stringify({
+                    event: eventName,
+                    properties: properties || {},
+                    token: mixpanelToken
+                })
+            }).then(response => {
+                if (response.ok) {
+                    console.log('✅ Backend tracking successful:', eventName);
+                } else {
+                    console.warn('⚠️ Backend tracking failed:', eventName);
+                }
+            }).catch(error => {
+                console.warn('⚠️ Backend tracking error:', error);
+            });
+        }
+    };
+    
+    // Immediately set fallback as default mixpanel
+    window.mixpanel = window.mixpanelFallback;
+    
+    // Load Mixpanel from local source with fallback
+    (function loadMixpanel() {
+        const script = document.createElement('script');
+        script.type = 'text/javascript';
+        script.async = true;
+        script.src = '{% static "js/vendor/mixpanel.min.js" %}';
+        
+        script.onload = function() {
+            console.log('📦 Local Mixpanel library loaded successfully');
+            
+            // Check if library actually loaded the global mixpanel object
+            if (typeof mixpanel !== 'undefined' && mixpanel.init) {
+                try {
+                    console.log('🔧 Initializing real Mixpanel library...');
+                    
+                    // Initialize the real Mixpanel with latest config format
+                    mixpanel.init(mixpanelToken, {
+                        debug: isDevelopment,
+                        track_pageview: false,
+                        persistence: 'localStorage+cookie',
+                        api_host: 'https://api.mixpanel.com',
+                        cross_subdomain_cookie: false,
+                        secure_cookie: isProduction,
+                        ignore_dnt: true,
+                        ip: true,
+                        property_blacklist: [],
+                        loaded: function(mixpanelInstance) {
+                            console.log('✅ Real Mixpanel loaded and initialized successfully!');
+                            console.log('🔧 MixPanel Config:', mixpanelInstance.config);
+                            window.mixpanelReady = true;
+                            
+                            // Replace fallback with real mixpanel
+                            window.mixpanel = mixpanelInstance;
+                            
+                            // Verify the instance has the track method
+                            console.log('🔍 MixPanel Instance Check:');
+                            console.log('- Type:', typeof mixpanelInstance);
+                            console.log('- Has track:', typeof mixpanelInstance.track);
+                            console.log('- Token:', mixpanelInstance.config?.token);
+                            
+                            // Test event with enhanced properties
+                            try {
+                                console.log('🚀 Sending test event to MixPanel servers...');
+                                window.mixpanel.track('Mixpanel Initialized', {
+                                    environment: isProduction ? 'production' : 'development',
+                                    timestamp: new Date().toISOString(),
+                                    page_name: window.location.pathname,
+                                    page_title: document.title,
+                                    hostname: window.location.hostname,
+                                    token_used: mixpanelToken,
+                                    initialization_method: 'local_library',
+                                    user_agent: navigator.userAgent,
+                                    viewport_size: `${window.innerWidth}x${window.innerHeight}`,
+                                    screen_resolution: `${screen.width}x${screen.height}`,
+                                    test_mode: true
+                                });
+                                console.log('🔥 Real Mixpanel initialization event sent to servers!');
+                                
+                                // Verify with immediate test
+                                setTimeout(() => {
+                                    window.mixpanel.track('Development Test Event', {
+                                        test_timestamp: new Date().toISOString(),
+                                        source: 'initialization_verification'
+                                    });
+                                    console.log('🧪 Verification test event sent!');
+                                }, 1000);
+                                
+                                // Trigger a custom event to signal readiness
+                                window.dispatchEvent(new CustomEvent('mixpanelReady', { detail: { ready: true } }));
+                            } catch (trackError) {
+                                console.error('❌ Error sending initialization event:', trackError);
+                            }
+                        }
+                    });
+                } catch (initError) {
+                    console.error('❌ Critical Mixpanel initialization error:', initError);
+                    window.mixpanelReady = false;
+                }
+            } else {
+                console.warn('⚠️ Mixpanel library loaded but global object not found');
+                window.mixpanelReady = false;
+            }
+        };
+        
+        script.onerror = function() {
+            console.warn('⚠️ Local Mixpanel library failed to load, using fallback only');
+            window.mixpanelReady = false;
+            
+            // Use fallback for all tracking
+            window.mixpanel = window.mixpanelFallback;
+            
+            // Send fallback initialization event
+            window.mixpanelFallback.track('Mixpanel Fallback Initialized', {
+                environment: isProduction ? 'production' : 'development',
+                timestamp: new Date().toISOString(),
+                page: window.location.pathname,
+                hostname: window.location.hostname,
+                token_used: mixpanelToken,
+                initialization_method: 'fallback_only',
+                reason: 'library_load_failed'
+            });
+        };
+        
+        // Add to document
+        const firstScript = document.getElementsByTagName('script')[0];
+        firstScript.parentNode.insertBefore(script, firstScript);
+    })();
+    
+    // Verification after delay
+    setTimeout(() => {
+        console.log('🔍 Final Mixpanel status check:');
+        console.log('- Available:', typeof window.mixpanel !== 'undefined');
+        console.log('- Has track method:', typeof window.mixpanel?.track === 'function');
+        console.log('- Ready flag:', window.mixpanelReady);
+        console.log('- Fallback events:', window.mixpanelFallback.events.length);
+        
+        if (typeof window.mixpanel !== 'undefined' && window.mixpanel.track && typeof window.mixpanel.track === 'function') {
+            console.log('✅ Mixpanel is fully ready for tracking!');
+        } else {
+            console.warn('⚠️ Using fallback tracking only');
+        }
+    }, 3000);
+    
+    // Immediate debug check (runs right after MixPanel setup)
+    setTimeout(() => {
+        console.log('🔍 IMMEDIATE DEBUG CHECK:');
+        console.log('- MixPanel exists:', typeof window.mixpanel);
+        console.log('- MixPanelFallback exists:', typeof window.mixpanelFallback);
+        console.log('- Environment:', window.location.hostname);
+        console.log('- Token being used:', mixpanelToken);
+        
+        if (typeof window.mixpanel !== 'undefined') {
+            console.log('- MixPanel ready flag:', window.mixpanelReady);
+            console.log('- Is using fallback?', window.mixpanel === window.mixpanelFallback);
+            console.log('- MixPanel type:', typeof window.mixpanel);
+            console.log('- Has track method:', typeof window.mixpanel.track);
+        }
+        
+        // Create inline debug functions that always work
+        window.debugMixPanel = function() {
+            console.log('🔍 === INLINE MIXPANEL DEBUG ===');
+            console.log('Environment:', window.location.hostname);
+            console.log('MixPanel exists:', typeof window.mixpanel);
+            console.log('MixPanelFallback exists:', typeof window.mixpanelFallback);
+            console.log('MixPanel Ready Flag:', window.mixpanelReady);
+            
+            if (typeof window.mixpanel !== 'undefined') {
+                console.log('MixPanel constructor:', window.mixpanel.constructor?.name);
+                console.log('MixPanel config:', window.mixpanel.config);
+                console.log('Is fallback?', window.mixpanel === window.mixpanelFallback);
+                console.log('Has track method:', typeof window.mixpanel.track);
+                console.log('Token:', window.mixpanel.config?.token);
+                
+                // Send test event
+                if (window.mixpanel.track) {
+                    console.log('🧪 Sending inline debug test event...');
+                    window.mixpanel.track('Inline Debug Test', {
+                        timestamp: new Date().toISOString(),
+                        source: 'inline_debug',
+                        test_id: Math.random().toString(36).substr(2, 9),
+                        hostname: window.location.hostname
+                    });
+                    console.log('✅ Inline debug test event sent');
+                }
+            }
+            console.log('=== END INLINE DEBUG ===');
+        };
+        
+        window.quickTest = function() {
+            if (window.mixpanel && window.mixpanel.track) {
+                window.mixpanel.track('Quick Inline Test', {
+                    timestamp: new Date().toISOString(),
+                    test_type: 'quick_inline_test'
+                });
+                console.log('✅ Quick inline test sent!');
+                return true;
+            } else {
+                console.log('❌ MixPanel not available');
+                return false;
+            }
+        };
+        
+        console.log('✅ Inline debug functions created:');
+        console.log('- window.debugMixPanel() - Full debug');
+        console.log('- window.quickTest() - Quick test event');
+        
+    }, 4000);
+    </script>
+    
+    <!-- Analytics Manager -->
+    <script src="{% static 'js/analytics.js' %}"></script>
+    
+    <!-- Analytics Test Script (Development Only) -->
+    <script>
+    // Load test script in development
+    if (window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost') {
+        const testScript = document.createElement('script');
+        testScript.src = '{% static "js/analytics-test.js" %}';
+        document.head.appendChild(testScript);
+        
+        // Also load debug script
+        const debugScript = document.createElement('script');
+        debugScript.src = '{% static "js/mixpanel-debug.js" %}';
+        document.head.appendChild(debugScript);
+    }
+    </script>
+    
+    <!-- Extra head content for child templates -->
+    {% block extra_head %}{% endblock %}
+</head>
+<body data-theme="modern" class="bg-base-100">
+    
+    <!-- Properly Aligned Header -->
+    <div class="w-full bg-white shadow-md border-b border-slate-100 fixed top-0 z-50 backdrop-blur-sm">
+        <div class="w-full px-6 lg:px-8 h-20 flex items-center relative">
+            <!-- Logo Section - LEFT ALIGNED (Full Width) -->
+            <div class="flex items-center">
+                <!-- Mobile Menu -->
+                <div class="dropdown lg:hidden mr-3">
+                    <div tabindex="0" role="button" class="btn btn-ghost btn-circle active:transform active:scale-95 transition-all duration-150 ease-in-out">
+                        <i class="fas fa-bars text-xl text-slate-700"></i>
+                    </div>
+                    <ul tabindex="0" class="menu menu-sm dropdown-content bg-white rounded-xl z-[1] mt-3 w-64 p-4 shadow-xl border border-slate-200">
+                        <!-- Home Section -->
+                        <li>
+                            <details>
+                                <summary class="flex items-center gap-3 py-3 rounded-lg hover:bg-slate-50 active:transform active:scale-95 font-medium transition-all duration-150 ease-in-out">
+                                    <i class="fas fa-home text-primary"></i>Home
+                                </summary>
+                                <ul class="p-2 bg-slate-50 rounded-lg mt-2 space-y-1">
+                                    <li><a href="{% url 'core:home' %}" class="flex items-center gap-3 py-2 px-3 rounded-lg hover:bg-white active:transform active:scale-95 transition-all duration-150 ease-in-out"><i class="fas fa-house text-sm"></i>Homepage</a></li>
+                                    <li><a href="{% url 'core:about' %}" class="flex items-center gap-3 py-2 px-3 rounded-lg hover:bg-white active:transform active:scale-95 transition-all duration-150 ease-in-out"><i class="fas fa-users text-sm"></i>About Us</a></li>
+                                    <li><a href="{% url 'core:gallery' %}" class="flex items-center gap-3 py-2 px-3 rounded-lg hover:bg-white active:transform active:scale-95 transition-all duration-150 ease-in-out"><i class="fas fa-images text-sm"></i>Gallery</a></li>
+                                </ul>
+                            </details>
+                        </li>
+                        
+                        <!-- Students -->
+                        <li><a href="{% url 'core:students' %}" class="flex items-center gap-3 py-3 rounded-lg hover:bg-slate-50 active:transform active:scale-95 font-medium transition-all duration-150 ease-in-out"><i class="fas fa-graduation-cap text-blue-500"></i>Students</a></li>
+                        
+                        <!-- Games -->
+                        <li>
+                            <details>
+                                <summary class="flex items-center gap-3 py-3 rounded-lg hover:bg-slate-50 active:transform active:scale-95 font-medium transition-all duration-150 ease-in-out">
+                                    <i class="fas fa-gamepad text-orange-500"></i>Games
+                                </summary>
+                                <ul class="p-2 bg-slate-50 rounded-lg mt-2 space-y-1">
+                                    <li><a href="{% url 'games:hub' %}" class="flex items-center gap-3 py-2 px-3 rounded-lg hover:bg-white active:transform active:scale-95 transition-all duration-150 ease-in-out"><i class="fas fa-th-large text-sm"></i>All Games</a></li>
+                                    <li class="border-t border-slate-200 pt-2 mt-2">
+                                        <div class="px-3 py-1 text-xs font-bold text-slate-600 uppercase tracking-wider">Individual Games</div>
+                                    </li>
+                                    <li><a href="{% url 'games:ai_learning' %}" class="flex items-center gap-3 py-2 px-3 rounded-lg hover:bg-white active:transform active:scale-95 transition-all duration-150 ease-in-out"><i class="fas fa-robot text-sm"></i>AI Learning</a></li>
+                                    <li><a href="{% url 'games:cyber_security' %}" class="flex items-center gap-3 py-2 px-3 rounded-lg hover:bg-white active:transform active:scale-95 transition-all duration-150 ease-in-out"><i class="fas fa-shield text-sm"></i>Cyber Security</a></li>
+                                    <li><a href="{% url 'games:constitution_basic' %}" class="flex items-center gap-3 py-2 px-3 rounded-lg hover:bg-white active:transform active:scale-95 transition-all duration-150 ease-in-out"><i class="fas fa-landmark text-sm"></i>Constitution</a></li>
+                                    <li class="border-t border-slate-200 pt-2 mt-2">
+                                        <div class="px-3 py-1 text-xs font-bold text-slate-600 uppercase tracking-wider">Team Games</div>
+                                    </li>
+                                    <li><a href="{% url 'group_learning:design_thinking_start' %}" class="flex items-center gap-3 py-2 px-3 rounded-lg hover:bg-white active:transform active:scale-95 transition-all duration-150 ease-in-out"><i class="fas fa-lightbulb text-sm"></i>Design Thinking</a></li>
+                                    <li><a href="{% url 'games:entrepreneurship' %}" class="flex items-center gap-3 py-2 px-3 rounded-lg hover:bg-white active:transform active:scale-95 transition-all duration-150 ease-in-out"><i class="fas fa-rocket text-sm"></i>Entrepreneurship</a></li>
+                                    <li><a href="{% url 'games:financial_literacy' %}" class="flex items-center gap-3 py-2 px-3 rounded-lg hover:bg-white active:transform active:scale-95 transition-all duration-150 ease-in-out"><i class="fas fa-coins text-sm"></i>Financial Literacy</a></li>
+                                    <li><a href="{% url 'group_learning:climate_game_home' %}" class="flex items-center gap-3 py-2 px-3 rounded-lg hover:bg-white active:transform active:scale-95 transition-all duration-150 ease-in-out"><i class="fas fa-leaf text-sm"></i>Climate Change</a></li>
+                                </ul>
+                            </details>
+                        </li>
+                        
+                        <!-- Teachers -->
+                        <li><a href="{% url 'core:teachers' %}" class="flex items-center gap-3 py-3 rounded-lg hover:bg-slate-50 active:transform active:scale-95 font-medium transition-all duration-150 ease-in-out"><i class="fas fa-chalkboard-teacher text-green-500"></i>Teachers</a></li>
+                        
+                        <!-- Schools -->
+                        <li><a href="{% url 'core:schools' %}" class="flex items-center gap-3 py-3 rounded-lg hover:bg-slate-50 active:transform active:scale-95 font-medium transition-all duration-150 ease-in-out"><i class="fas fa-school text-purple-500"></i>Schools</a></li>
+                        
+                        <!-- Articles -->
+                        <li><a href="{% url 'articles:article_list' %}" class="flex items-center gap-3 py-3 rounded-lg hover:bg-slate-50 active:transform active:scale-95 font-medium transition-all duration-150 ease-in-out"><i class="fas fa-newspaper text-slate-600"></i>Articles</a></li>
+                        
+                        <!-- Contact -->
+                        <li class="border-t border-slate-200 pt-2 mt-2">
+                            <a href="{% url 'core:contact' %}" class="flex items-center gap-3 py-3 rounded-lg hover:bg-primary hover:text-white text-primary active:transform active:scale-95 font-medium transition-all duration-150 ease-in-out">
+                                <i class="fas fa-rocket"></i>Get Started
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Prominent Logo & Brand - LEFT ALIGNED -->
+                <a href="{% url 'core:home' %}" class="flex items-center gap-3 hover:opacity-90 active:transform active:scale-95 transition-all duration-150 ease-in-out">
+                    <div class="w-14 h-14 lg:w-16 lg:h-16 flex items-center justify-center flex-shrink-0">
+                        <img src="{% static 'images/decipherworld-logo.svg' %}" 
+                             alt="DecipherWorld Logo" 
+                             class="w-full h-full object-contain"
+                             onerror="this.onerror=null; this.src='{% static 'images/decipherworld-logo.png' %}';">
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-xl lg:text-2xl font-bold text-slate-900 leading-none tracking-tight">
+                            Decipherworld
+                        </span>
+                        <span class="text-sm text-slate-500 font-medium leading-none hidden sm:block">
+                            Game-Based Learning
+                        </span>
+                    </div>
+                </a>
+            </div>
+            
+            <!-- CENTER ALIGNED Navigation with Perfect Vertical Alignment -->
+            <div class="hidden lg:flex absolute left-1/2 transform -translate-x-1/2">
+                <nav class="flex items-center h-20">
+                    <ul class="flex items-center space-x-1 h-full">
+                        <!-- Home Dropdown -->
+                        <li class="h-full flex items-center relative">
+                            <details class="h-full flex items-center">
+                                <summary class="h-full flex items-center px-4 text-slate-700 hover:text-primary active:transform active:scale-95 font-medium cursor-pointer transition-all duration-150 ease-in-out">
+                                    <i class="fas fa-home text-primary text-sm mr-2"></i>
+                                    <span>Home</span>
+                                    <i class="fas fa-chevron-down text-xs ml-1"></i>
+                                </summary>
+                                <ul class="absolute top-full left-0 mt-2 p-3 bg-white shadow-xl rounded-xl border border-slate-200 w-48 z-50">
+                                    <li><a href="{% url 'core:home' %}" class="flex items-center gap-3 py-2 px-3 rounded-lg hover:bg-slate-50 active:transform active:scale-95 transition-all duration-150 ease-in-out"><i class="fas fa-house text-sm"></i>Homepage</a></li>
+                                    <li><a href="{% url 'core:about' %}" class="flex items-center gap-3 py-2 px-3 rounded-lg hover:bg-slate-50 active:transform active:scale-95 transition-all duration-150 ease-in-out"><i class="fas fa-users text-sm"></i>About Us</a></li>
+                                    <li><a href="{% url 'core:gallery' %}" class="flex items-center gap-3 py-2 px-3 rounded-lg hover:bg-slate-50 active:transform active:scale-95 transition-all duration-150 ease-in-out"><i class="fas fa-images text-sm"></i>Gallery</a></li>
+                                </ul>
+                            </details>
+                        </li>
+                        
+                        <!-- Students -->
+                        <li class="h-full flex items-center">
+                            <a href="{% url 'core:students' %}" class="h-full flex items-center px-4 text-slate-700 hover:text-blue-500 active:transform active:scale-95 font-medium transition-all duration-150 ease-in-out">
+                                <i class="fas fa-graduation-cap text-blue-500 text-sm mr-2"></i>
+                                <span>Students</span>
+                            </a>
+                        </li>
+                        
+                        <!-- Games Dropdown -->
+                        <li class="h-full flex items-center relative">
+                            <details class="h-full flex items-center">
+                                <summary class="h-full flex items-center px-4 text-slate-700 hover:text-orange-500 active:transform active:scale-95 font-medium cursor-pointer transition-all duration-150 ease-in-out">
+                                    <i class="fas fa-gamepad text-orange-500 text-sm mr-2"></i>
+                                    <span>Games</span>
+                                    <i class="fas fa-chevron-down text-xs ml-1"></i>
+                                </summary>
+                                <ul class="absolute top-full left-0 mt-2 p-3 bg-white shadow-xl rounded-xl border border-slate-200 w-72 z-50">
+                                    <li><a href="{% url 'games:hub' %}" class="flex items-center gap-3 py-2 px-3 rounded-lg hover:bg-slate-50 active:transform active:scale-95 font-medium transition-all duration-150 ease-in-out"><i class="fas fa-th-large text-sm"></i>All Games</a></li>
+                                    <li class="border-t border-slate-200 pt-2 mt-2">
+                                        <div class="px-3 py-1 text-xs font-bold text-slate-600 uppercase tracking-wider">Individual Games</div>
+                                    </li>
+                                    <li><a href="{% url 'games:ai_learning' %}" class="flex items-center gap-3 py-2 px-3 rounded-lg hover:bg-slate-50 active:transform active:scale-95 transition-all duration-150 ease-in-out"><i class="fas fa-robot text-sm"></i>AI Learning</a></li>
+                                    <li><a href="{% url 'games:cyber_security' %}" class="flex items-center gap-3 py-2 px-3 rounded-lg hover:bg-slate-50 active:transform active:scale-95 transition-all duration-150 ease-in-out"><i class="fas fa-shield text-sm"></i>Cyber Security</a></li>
+                                    <li><a href="{% url 'games:constitution_basic' %}" class="flex items-center gap-3 py-2 px-3 rounded-lg hover:bg-slate-50 active:transform active:scale-95 transition-all duration-150 ease-in-out"><i class="fas fa-landmark text-sm"></i>Constitution</a></li>
+                                    <li class="border-t border-slate-200 pt-2 mt-2">
+                                        <div class="px-3 py-1 text-xs font-bold text-slate-600 uppercase tracking-wider">Team Games</div>
+                                    </li>
+                                    <li><a href="{% url 'group_learning:design_thinking_start' %}" class="flex items-center gap-3 py-2 px-3 rounded-lg hover:bg-slate-50 active:transform active:scale-95 transition-all duration-150 ease-in-out"><i class="fas fa-lightbulb text-sm"></i>Design Thinking</a></li>
+                                    <li><a href="{% url 'games:entrepreneurship' %}" class="flex items-center gap-3 py-2 px-3 rounded-lg hover:bg-slate-50 active:transform active:scale-95 transition-all duration-150 ease-in-out"><i class="fas fa-rocket text-sm"></i>Entrepreneurship</a></li>
+                                    <li><a href="{% url 'games:financial_literacy' %}" class="flex items-center gap-3 py-2 px-3 rounded-lg hover:bg-slate-50 active:transform active:scale-95 transition-all duration-150 ease-in-out"><i class="fas fa-coins text-sm"></i>Financial Literacy</a></li>
+                                    <li><a href="{% url 'group_learning:climate_game_home' %}" class="flex items-center gap-3 py-2 px-3 rounded-lg hover:bg-slate-50 active:transform active:scale-95 transition-all duration-150 ease-in-out"><i class="fas fa-leaf text-sm"></i>Climate Change</a></li>
+                                </ul>
+                            </details>
+                        </li>
+                        
+                        <!-- Teachers -->
+                        <li class="h-full flex items-center">
+                            <a href="{% url 'core:teachers' %}" class="h-full flex items-center px-4 text-slate-700 hover:text-green-500 active:transform active:scale-95 font-medium transition-all duration-150 ease-in-out">
+                                <i class="fas fa-chalkboard-teacher text-green-500 text-sm mr-2"></i>
+                                <span>Teachers</span>
+                            </a>
+                        </li>
+                        
+                        <!-- Schools -->
+                        <li class="h-full flex items-center">
+                            <a href="{% url 'core:schools' %}" class="h-full flex items-center px-4 text-slate-700 hover:text-purple-500 active:transform active:scale-95 font-medium transition-all duration-150 ease-in-out">
+                                <i class="fas fa-school text-purple-500 text-sm mr-2"></i>
+                                <span>Schools</span>
+                            </a>
+                        </li>
+                        
+                        <!-- Articles -->
+                        <li class="h-full flex items-center">
+                            <a href="{% url 'articles:article_list' %}" class="h-full flex items-center px-4 text-slate-700 hover:text-slate-600 active:transform active:scale-95 font-medium transition-all duration-150 ease-in-out">
+                                <i class="fas fa-newspaper text-slate-600 text-sm mr-2"></i>
+                                <span>Articles</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main Content -->
+    <main class="pt-24">
+        {% if messages %}
+            <div class="container mx-auto px-4 py-4">
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }} bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        
+        {% block content %}
+        {% endblock %}
+    </main>
+    
+    <!-- Mobile-Optimized Footer -->
+    <footer class="footer footer-center bg-gradient-to-t from-slate-100 to-slate-50 text-slate-700 p-6 sm:p-10">
+        <div class="grid grid-flow-col gap-4">
+            <div class="grid grid-flow-col gap-4">
+                <!-- Mobile-Optimized Company Info -->
+                <div class="text-center">
+                    <div class="flex items-center justify-center gap-3 mb-3 sm:mb-4">
+                        <img src="{% static 'images/decipherworld-logo.svg' %}" 
+                             alt="DecipherWorld Logo" 
+                             class="w-11 h-11 sm:w-12 sm:h-12 object-contain drop-shadow-sm align-middle"
+                             style="vertical-align: middle;"
+                             onerror="this.onerror=null; this.src='{% static 'images/decipherworld-logo.png' %}';">
+                        <span class="text-xl sm:text-2xl font-bold text-slate-800">
+                            Decipherworld
+                        </span>
+                    </div>
+                    <p class="text-sm sm:text-base text-slate-600 max-w-md mx-auto mb-3 sm:mb-4 px-2">
+                        World's first game and team-based AI learning platform. 
+                        Transforming education for students and empowering teachers with 5X productivity.
+                    </p>
+                    <div class="flex flex-wrap justify-center gap-1 sm:gap-2 mb-3 sm:mb-4">
+                        <div class="badge badge-primary badge-xs sm:badge-sm">5+ Schools</div>
+                        <div class="badge badge-secondary badge-xs sm:badge-sm">AI Powered</div>
+                        <div class="badge badge-accent badge-xs sm:badge-sm">Game-Based</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Quick Links -->
+        <div class="grid grid-flow-col gap-8">
+            <div>
+                <span class="footer-title text-primary">Students</span> 
+                <a href="{% url 'core:courses' %}" class="link link-hover flex items-center gap-1">
+                    <i class="fas fa-robot text-xs"></i>AI Courses
+                </a>
+                <a href="{% url 'core:courses' %}" class="link link-hover flex items-center gap-1">
+                    <i class="fas fa-coins text-xs"></i>Financial Literacy
+                </a>
+            </div>
+            <div>
+                <span class="footer-title text-secondary">Teachers</span> 
+                <a href="/teachers/" class="link link-hover flex items-center gap-1">
+                    <i class="fas fa-chalkboard-teacher text-xs"></i>AI Training
+                </a>
+                <a href="/teachers/" class="link link-hover flex items-center gap-1">
+                    <i class="fas fa-handshake text-xs"></i>Classroom Support
+                </a>
+            </div>
+            <div>
+                <span class="footer-title text-accent">Connect</span> 
+                <a href="{% url 'core:contact' %}" class="link link-hover flex items-center gap-1">
+                    <i class="fas fa-rocket text-xs"></i>Get Started
+                </a>
+                <a href="/gallery/" class="link link-hover flex items-center gap-1">
+                    <i class="fas fa-images text-xs"></i>Success Stories
+                </a>
+                <a href="mailto:customerservice@decipherworld.com" class="link link-hover flex items-center gap-1">
+                    <i class="fas fa-envelope text-xs"></i>Contact Us
+                </a>
+            </div>
+        </div>
+        
+        <!-- Social Links -->
+        <div>
+            <div class="grid grid-flow-col gap-4">
+                <a href="#" class="btn btn-circle btn-outline btn-sm active:transform active:scale-95 transition-all duration-150 ease-in-out" title="LinkedIn">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="#" class="btn btn-circle btn-outline btn-sm active:transform active:scale-95 transition-all duration-150 ease-in-out" title="Twitter">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="#" class="btn btn-circle btn-outline btn-sm active:transform active:scale-95 transition-all duration-150 ease-in-out" title="YouTube">
+                    <i class="fab fa-youtube"></i>
+                </a>
+                <a href="#" class="btn btn-circle btn-outline btn-sm active:transform active:scale-95 transition-all duration-150 ease-in-out" title="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Copyright -->
+        <div class="border-t border-base-300 pt-6 w-full text-center">
+            <p class="text-base-content/60">
+                &copy; 2025 Decipherworld. All rights reserved. | 
+                <span class="text-primary font-semibold">Making Education Engaging & Effective</span> ⚡
+            </p>
+        </div>
+    </footer>
+    
+    <!-- Theme Toggle Script (Optional) -->
+    <script>
+        // Optional: Add theme toggle functionality
+        function toggleTheme() {
+            const theme = document.documentElement.getAttribute('data-theme');
+            const newTheme = theme === 'light' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+        }
+        
+        // Load saved theme
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+    </script>
+    
+    {% block extra_js %}
+    {% endblock %}
+</body>
+</html>
